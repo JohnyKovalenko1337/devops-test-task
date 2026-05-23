@@ -1,0 +1,2 @@
+subjectAltName = DNS:harbor.local,DNS:host.k3d.internal,IP:127.0.0.1
+extendedKeyUsage = serverAuth

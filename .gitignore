@@ -1,0 +1,17 @@
+.DS_Store
+
+# Local generated artifacts
+*.tgz
+harbor/harbor.yml
+harbor/harbor-online-installer-*.tgz
+harbor/harbor-offline-installer-*.tgz
+harbor/harbor/
+harbor/certs/*.crt
+harbor/certs/*.key
+harbor/certs/*.csr
+harbor/certs/*.srl
+
+# Local kube/config artifacts
+.kube/
+.env
+

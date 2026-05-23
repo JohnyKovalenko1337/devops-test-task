@@ -1,0 +1,11 @@
+Solar System has been deployed.
+
+Check the rollout:
+  kubectl -n {{ .Release.Namespace }} rollout status deploy/{{ include "solar-system.fullname" . }}
+
+Check the service:
+  kubectl -n {{ .Release.Namespace }} get svc {{ include "solar-system.fullname" . }}
+
+Local ingress target:
+  http://localhost/
+

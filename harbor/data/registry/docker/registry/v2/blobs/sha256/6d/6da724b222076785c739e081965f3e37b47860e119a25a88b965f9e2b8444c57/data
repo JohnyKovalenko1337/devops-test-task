@@ -1,0 +1,1 @@
+{"name":"solar-system","version":"0.1.1","description":"Helm chart for deploying siddharth67/solar-system through Harbor and Argo CD","apiVersion":"v2","appVersion":"v9","type":"application"}

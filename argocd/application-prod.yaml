@@ -1,0 +1,42 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: solar-system-prod
+  namespace: argocd
+spec:
+  project: solar-system
+  source:
+    repoURL: host.k3d.internal:8443/library
+    chart: solar-system
+    targetRevision: 0.1.1
+    helm:
+      releaseName: solar-system-prod
+      valuesObject:
+        replicaCount: 2
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 512Mi
+        image:
+          repository: harbor.local:8443/library/solar-system
+          tag: v9
+        ingress:
+          enabled: true
+          className: traefik
+          hosts:
+            - host: ""
+              paths:
+                - path: /
+                  pathType: Prefix
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: prod
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
